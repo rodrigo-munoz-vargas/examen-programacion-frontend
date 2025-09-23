@@ -1,15 +1,16 @@
 <template>
   <br /><br />
   <form @submit.prevent="submitForm" class="container">
+    <!-- Campo Nombre -->
     <div class="form-group">
       <label for="name">Nombre:</label>
       <input type="text" id="name" v-model="form.name" @input="validateName" class="form-control" />
       <p v-if="errors.name" class="error-message">{{ errors.name }}</p>
     </div>
 
+    <!-- Campo Correo -->
     <div class="form-group">
       <label for="email">Correo:</label>
-      <!-- cambiado a type="text" para no depender de validación nativa -->
       <input
         type="text"
         id="email"
@@ -20,6 +21,7 @@
       <p v-if="errors.email" class="error-message">{{ errors.email }}</p>
     </div>
 
+    <!-- Campo Contraseña -->
     <div class="form-group">
       <label for="password">Contraseña:</label>
       <input
@@ -32,6 +34,7 @@
       <p v-if="errors.password" class="error-message">{{ errors.password }}</p>
     </div>
 
+    <!-- Campo Repetir Contraseña -->
     <div class="form-group">
       <label for="confirmPassword">Repetir Contraseña:</label>
       <input
@@ -44,6 +47,7 @@
       <p v-if="errors.confirmPassword" class="error-message">{{ errors.confirmPassword }}</p>
     </div>
 
+    <!-- Botón Enviar -->
     <button type="submit" class="btn btn-primary">Enviar</button>
   </form>
 </template>
@@ -52,14 +56,12 @@
 export default {
   data() {
     return {
-      // datos del formulario
       form: {
         name: '',
         email: '',
         password: '',
         confirmPassword: '',
       },
-      // errores asociados a cada campo
       errors: {
         name: '',
         email: '',
@@ -69,59 +71,64 @@ export default {
     }
   },
   methods: {
-    // validación de nombre: requerido y sin números
+    // Validación de nombre: solo letras (mayúsculas, minúsculas, acentos, ñ) y espacios
     validateName() {
       if (!this.form.name) {
         this.errors.name = 'El campo nombre es requerido'
-      } else if (/\d/.test(this.form.name)) {
-        this.errors.name = 'El nombre no debe contener números'
+      } else if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(this.form.name)) {
+        this.errors.name = 'El nombre solo debe contener letras y espacios'
       } else {
         this.errors.name = ''
       }
     },
-    // validación de correo usando regex propio
+
+    // Validación de correo con regex
     validateEmail() {
       if (!this.form.email) {
         this.errors.email = 'El campo correo es requerido'
       } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(this.form.email)) {
-        this.errors.email = 'El correo es inválido'
+        this.errors.email = 'El correo no es válido'
       } else {
         this.errors.email = ''
       }
     },
-    // validación de contraseña (mínimo 6 caracteres)
+
+    // Validación de contraseña
     validatePassword() {
       if (!this.form.password) {
         this.errors.password = 'El campo contraseña es requerido'
-      } else if (this.form.password.length < 6) {
-        this.errors.password = 'La contraseña debe tener al menos 6 caracteres'
+      } else if (this.form.password.length < 3) {
+        this.errors.password = 'La contraseña debe tener al menos 3 caracteres'
       } else {
         this.errors.password = ''
       }
 
-      // también validar confirmación al cambiar contraseña
+      // Validar confirmación si ya se ingresó
       if (this.form.confirmPassword) {
         this.validateConfirmPassword()
       }
     },
-    // validación de confirmación de contraseña
+
+    // Validación de confirmación de contraseña
     validateConfirmPassword() {
       if (!this.form.confirmPassword) {
-        this.errors.confirmPassword = 'Debe repetir la contraseña'
+        this.errors.confirmPassword = 'El campo repetir contraseña es requerido'
       } else if (this.form.password !== this.form.confirmPassword) {
         this.errors.confirmPassword = 'Las contraseñas no coinciden'
       } else {
         this.errors.confirmPassword = ''
       }
     },
-    // validación final antes de enviar
+
+    // Función que se ejecuta al enviar el formulario
     submitForm() {
+      // Ejecuta todas las validaciones
       this.validateName()
       this.validateEmail()
       this.validatePassword()
       this.validateConfirmPassword()
 
-      // si no hay errores → mostrar alert
+      // Si no hay errores, mostrar alerta de éxito
       if (!Object.values(this.errors).some((error) => error !== '')) {
         alert('El registro se ha realizado correctamente')
       }
@@ -131,6 +138,7 @@ export default {
 </script>
 
 <style scoped>
+/* Contenedor principal */
 .container {
   width: 50%;
   margin: 0 auto;
@@ -138,23 +146,58 @@ export default {
   border: 1px solid #ccc;
   border-radius: 5px;
 }
+
+/* Agrupación de campos */
 .form-group {
   margin-bottom: 20px;
 }
+
+/* Estilo inputs */
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* Mensajes de error */
 .error-message {
   color: red;
   margin-top: 5px;
+  text-align: center;
 }
+
+/* Botón principal */
 .btn-primary {
-  background-color: #007bff;
+  background-color: #4caf50;
   color: #fff;
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  width: 80px;
 }
+
+/* Formulario en columna */
 form {
   display: flex;
   flex-direction: column;
+}
+
+label {
+  margin-bottom: 5px;
+  text-align: center;
+  display: block;
+}
+
+input[type='text'],
+input[type='password'],
+input[type='email'] {
+  margin-bottom: 10px;
+}
+
+button {
+  margin-top: 20px;
 }
 </style>

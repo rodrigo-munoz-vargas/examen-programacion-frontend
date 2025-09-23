@@ -1,29 +1,35 @@
-# examen-programacion-frontend
+EXAMEN FRONTEND
 
-This template should help get you started developing with Vue 3 in Vite.
+Este proyecto fue desarrollado con Vue e implementa dos secciones principales:
 
-## Recommended IDE Setup
+CÁLCULO DE CALIFICACIONES
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Permite ingresar 3 notas (entre 10 y 70) y un porcentaje de asistencia (0 a 100).
 
-## Customize configuration
+Las notas se ponderan:
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Nota 1 = 35%
 
-## Project Setup
+Nota 2 = 35%
 
-```sh
-npm install
-```
+Nota 3 = 30%
 
-### Compile and Hot-Reload for Development
+Para aprobar:
 
-```sh
-npm run dev
-```
+Promedio ponderado >= 40
 
-### Compile and Minify for Production
+Asistencia >= 80%
 
-```sh
-npm run build
-```
+Muestra el promedio y un mensaje de aprobado o reprobado según corresponda.
+
+FORMULARIO DE REGISTRO
+
+Formulario con validación de campos:
+
+Nombre: requerido.
+
+Correo: validado con expresión regular.
+
+Contraseña y Repetir Contraseña: deben coincidir.
+
+Al enviar, muestra un mensaje de confirmación si los datos son correctos.
